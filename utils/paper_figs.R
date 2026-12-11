@@ -37,19 +37,36 @@ plot_model_implied_contrast = function(contrast_draws) {
     median_hdi(diff, .width = PAPER_FIGURE_INTERVAL) %>%
     ungroup()
 
-  ggplot(contrast_draws, aes(x = site, y = diff, fill = site)) +
+  ggplot(
+    contrast_draws,
+    aes(x = site, y = diff, fill = site)
+  ) +
+    # Draw the reference underneath the densities and summary intervals.
+    geom_hline(
+      yintercept = 0,
+      linetype = "dashed",
+      color = "grey30",
+      linewidth = 0.4
+    ) +
     stat_slab(
-      aes(slab_fill = site, slab_color = site),
-      slab_alpha = 0.30,
-      slab_linewidth = 1,
+      aes(
+        slab_fill = site,
+        slab_color = site
+      ),
+      slab_alpha = 0.45,
+      slab_linewidth = 0.45,
       scale = PAPER_FIGURE_SLAB_SCALE
     ) +
     geom_linerange(
       data = contrast_summary,
-      aes(x = site, ymin = .lower, ymax = .upper),
+      aes(
+        x = site,
+        ymin = .lower,
+        ymax = .upper
+      ),
       inherit.aes = FALSE,
       color = "black",
-      linewidth = 0.65,
+      linewidth = 0.45,
       lineend = "round"
     ) +
     geom_point(
@@ -58,60 +75,71 @@ plot_model_implied_contrast = function(contrast_draws) {
       inherit.aes = FALSE,
       shape = 22,
       color = "black",
-      stroke = 0.8,
-      size = 3
+      stroke = 0.5,
+      size = 1.8
     ) +
-    geom_hline(yintercept = 0, linetype = "dashed", linewidth = 0.6) +
     ggh4x::facet_nested(
       . ~ Outcome + facet,
       scales = "free_x",
       space = "free_x",
       axes = "x",
-      nest_line = element_line(color = "grey45", linewidth = 0.4)
+      nest_line = element_line(color = "grey55", linewidth = 0.35)
     ) +
     geom_text(
       data = build_contrast_facet_labels(),
       aes(x = -Inf, y = -Inf, label = label),
       inherit.aes = FALSE,
-      hjust = -0.15,
+      hjust = -0.25,
       vjust = -0.6,
-      size = 2.4,
+      size = 3.2,
+      family = PAPER_FIGURE_FONT_FAMILY,
       fontface = "bold"
     ) +
     scale_y_continuous(
-      labels = scales::percent_format(accuracy = 1),
+      # A probability difference of 0.01 is one percentage point.
+      labels = scales::label_number(scale = 100, accuracy = 1),
       breaks = scales::breaks_pretty(n = 5)
     ) +
     scale_x_discrete(labels = PAPER_FIGURE_SITE_LABELS) +
     scale_color_manual(
       values = PAPER_FIGURE_SITE_COLORS,
-      aesthetics = "slab_color"
+      aesthetics = c("slab_color")
     ) +
     scale_fill_manual(
       values = PAPER_FIGURE_SITE_COLORS,
       aesthetics = c("point_fill", "slab_fill", "fill")
     ) +
-    labs(x = NULL, y = "Posterior contrast: post - pre") +
-    ggthemes::theme_clean(base_size = 12) +
+    labs(
+      x = NULL,
+      y = "Post - pre difference (percentage points)"
+    ) +
+    theme_classic(base_size = 10, base_family = PAPER_FIGURE_FONT_FAMILY) +
     theme(
       legend.position = "none",
-      axis.text = element_text(size = 8),
-      axis.title = element_text(size = 8),
+      # Avoid faint, subpixel strokes at the required 1200-pixel export width.
+      axis.text = element_text(size = 9.5, color = "black"),
+      axis.text.x = element_text(margin = margin(t = 5)),
+      axis.title = element_text(size = 10, margin = margin(r = 7)),
+      axis.line = element_line(color = "grey25", linewidth = 0.35),
+      axis.ticks = element_line(color = "grey25", linewidth = 0.35),
+      axis.ticks.length = grid::unit(2.5, "pt"),
+      panel.grid.major.y = element_line(color = "grey87", linewidth = 0.3),
+      panel.spacing.x = grid::unit(8, "pt"),
       plot.background = element_rect(fill = "white", color = NA),
       panel.background = element_rect(fill = "white", color = NA),
       panel.border = element_blank(),
-      plot.margin = margin(0, 0, 0, 0),
+      plot.margin = margin(5, 6, 5, 5),
       strip.placement = "outside",
       strip.text = element_text(
-        size = 8,
+        size = 10,
         face = "bold",
-        margin = margin(1, 2, 1, 2),
-        lineheight = 0.9
+        margin = margin(4, 2, 4, 2),
+        lineheight = 1
       ),
       strip.background.x = element_rect(
-        color = "black",
+        color = "grey55",
         fill = "white",
-        linewidth = 0.4,
+        linewidth = 0.35,
         linetype = "solid"
       ),
       strip.switch.pad.grid = grid::unit(1, "pt"),

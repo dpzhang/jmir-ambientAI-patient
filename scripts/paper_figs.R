@@ -26,9 +26,10 @@ paper_figures = imap(PAPER_FIGURE_FILENAMES, function(filename, model_key) {
   ggsave(
     file.path(FIGURE_DIR, filename),
     figure,
+    device = grDevices::png,
     width = PAPER_FIGURE_SIZE[["width"]],
     height = PAPER_FIGURE_SIZE[["height"]],
-    units = "in",
+    units = "px",
     dpi = PAPER_FIGURE_DPI,
     bg = "white"
   )

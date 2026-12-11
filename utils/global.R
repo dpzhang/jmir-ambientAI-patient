@@ -208,7 +208,7 @@ PAPER_FIGURE_SITE_LABELS = c(
   Sutter = "Sutter"
 )
 PAPER_FIGURE_SITE_COLORS = c(
-  Pooled = "grey70",
+  Pooled = "#858585",
   Endeavor = "#4E79A7",
   UCM = "#E15759",
   Sutter = "#76B7B2"
@@ -217,8 +217,11 @@ PAPER_FIGURE_FACET_ORDER = c("Overall", "Site-specific")
 PAPER_FIGURE_FACET_LABELS = c("(A)", "(B)", "(C)", "(D)")
 PAPER_FIGURE_INTERVAL = 0.95
 PAPER_FIGURE_SLAB_SCALE = 0.9
-PAPER_FIGURE_SIZE = c(width = 6.5, height = 3.4)
-PAPER_FIGURE_DPI = 600
+# Match the finalized proof figures at a 6.7-inch placed width.
+# Pixel dimensions are fixed; resolution preserves text and line sizing.
+PAPER_FIGURE_SIZE = c(width = 1200, height = 560)
+PAPER_FIGURE_DPI = 1200 / 6.7
+PAPER_FIGURE_FONT_FAMILY = "Times New Roman"
 PAPER_FIGURE_FILENAMES = c(
   m0 = "paper_m0_contrast.png",
   m1 = "paper_m1_contrast.png",
